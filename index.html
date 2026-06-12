@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>鹅卵石方块</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="menu" class="panel menu-panel">
+      <div class="brand-mark">◈</div>
+      <h1>鹅卵石方块</h1>
+      <p class="subtitle">在静谧河床上投放石块，连接石核与发光水晶，触发能量流消除路径。</p>
+
+      <div class="quick-rules">
+        <span>连接中心</span><span>收集水晶</span><span>别越红线</span>
+      </div>
+
+      <div class="settings-card">
+        <label class="label-title">地图大小</label>
+        <div class="segmented" id="sizeButtons">
+          <button type="button" data-size="31">小溪</button>
+          <button type="button" data-size="41" class="active">河湾</button>
+          <button type="button" data-size="51">湖岸</button>
+          <button type="button" data-size="61">巨石滩</button>
+        </div>
+
+        <label class="label-title">水晶密度 <b id="densityLabel">0.012</b></label>
+        <input id="densitySlider" type="range" min="0.004" max="0.030" step="0.001" value="0.012" />
+        <div class="density-hints"><span>稀疏</span><span>推荐 0.010 - 0.016</span><span>密集</span></div>
+      </div>
+
+      <button id="startBtn" class="primary">开始游戏</button>
+      <button id="rulesBtn" class="ghost">查看规则</button>
+      <div id="rules" class="rules hidden">
+        <p>四个方向按顺序生成方块：上 → 右 → 下 → 左。</p>
+        <p>方块移动途中不会触发红线失败；只有固定后，如果有格子超出红线才失败。</p>
+        <p>固定后若中心石核能通过石块连接到水晶，会自动消除一条最短路径并得分。</p>
+      </div>
+    </section>
+
+    <section id="gameView" class="game hidden">
+      <header class="hud">
+        <div><small>分数</small><strong id="score">0</strong></div>
+        <div><small>地图</small><strong id="mapInfo">41×41</strong></div>
+        <div><small>水晶</small><strong id="energyInfo">0</strong></div>
+        <div><small>方向</small><strong id="dirInfo">上</strong></div>
+      </header>
+
+      <div class="objective" id="objectiveText">目标：连接中心石核与发光水晶</div>
+
+      <div class="canvasWrap">
+        <canvas id="gameCanvas" aria-label="鹅卵石方块游戏画布"></canvas>
+        <div id="toast" class="toast hidden"></div>
+        <div id="pauseBadge" class="pause-badge hidden">已暂停</div>
+      </div>
+
+      <footer class="controls">
+        <span>方向键移动</span><span>Space 旋转</span><span>S 加速</span><span>P 暂停</span><span>R 返回设置</span>
+      </footer>
+
+      <div class="touchControls" aria-label="触控操作">
+        <button id="touchUp">↑</button>
+        <button id="touchLeft">←</button>
+        <button id="touchRotate">旋转</button>
+        <button id="touchRight">→</button>
+        <button id="touchDown">↓</button>
+        <button id="touchFast">加速</button>
+      </div>
+    </section>
+
+    <section id="overlay" class="overlay hidden">
+      <div class="modal">
+        <h2 id="overlayTitle">石阵崩塌</h2>
+        <p id="overlayText"></p>
+        <div id="stats" class="stats"></div>
+        <button id="restartBtn" class="primary">返回设置</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
